@@ -1,0 +1,24 @@
+RED AUTO - file per stampa su magliette
+========================================
+
+FILE
+- *.pdf  -> vettoriale, solo tracciati (nessun font, nessuna linea "stroke"),
+            tavola 300 x 153 mm. Scalabile a qualsiasi misura.
+- *.svg  -> stesso contenuto, vettoriale.
+- *_300dpi.png -> sfondo trasparente, 300 dpi a 30 cm di larghezza (per DTF / stampa digitale).
+
+VARIANTI
+- magliette-chiare : 3 colori  (nero / rosso-arancio / rosso)  -> bianco, grigio chiaro
+- magliette-scure  : 3 colori  (bianco / rosso-arancio / rosso) -> nero, blu navy, grigio scuro
+- monocolore-nero  : 1 colore, nero   -> serigrafia economica su capi chiari
+- monocolore-bianco: 1 colore, bianco -> serigrafia economica su capi scuri
+
+COLORI (Pantone indicativi - verificare su mazzetta)
+- "RED"  : nero  #000000  -> Black C   (variante scura: bianco)
+- "AUTO" : #DA220A        -> circa Pantone 485 C
+- Auto   : #C81214        -> circa Pantone 186 C
+
+MISURE CONSIGLIATE
+- Fronte / retro: 20-30 cm di larghezza (linea più sottile circa 0,75-1,1 mm).
+- Sotto i 15 cm le linee interne dell'auto diventano più sottili di 0,6 mm:
+  per un logo piccolo sul petto (8-10 cm) usare una versione semplificata.
