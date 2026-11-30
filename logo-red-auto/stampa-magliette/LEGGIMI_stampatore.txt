@@ -22,3 +22,9 @@ MISURE CONSIGLIATE
 - Fronte / retro: 20-30 cm di larghezza (linea più sottile circa 0,75-1,1 mm).
 - Sotto i 15 cm le linee interne dell'auto diventano più sottili di 0,6 mm:
   per un logo piccolo sul petto (8-10 cm) usare una versione semplificata.
+
+VERSIONE PICCOLA PETTO (cartella petto-piccolo-9cm)
+- Disegno semplificato: eliminate le linee interne sottili dell'auto.
+- Tavola 90 x 46 mm; linea più sottile circa 0,58 mm, spazi bianchi minimi circa 0,6 mm.
+- Usare tra 8 e 12 cm di larghezza. Stesse 4 varianti colore e stessi Pantone.
+- PNG a 300 dpi alla misura reale di 9 cm.
