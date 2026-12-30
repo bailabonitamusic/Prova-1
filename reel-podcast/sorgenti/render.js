@@ -1,0 +1,8 @@
+// uso: node render.js a-insegna fuori.mp4   |   node render.js a-insegna --foto 0,3.2,9
+const {chromium}=require('playwright'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
+(async()=>{const [n,o,ts]=process.argv.slice(2),FPS=30,b=await chromium.launch();
+const mk=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.error(n,e.message));await p.goto('file://'+path.join(__dirname,n+'.html'));await p.evaluate(async()=>{await document.fonts.load('700 50px Quick');await document.fonts.load('50px Shrik');await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});await p.waitForTimeout(200);return p};
+if(o=='--foto'){const p=await mk();for(const t of ts.split(',')){await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`${process.env.OUT}/${n}_${t.padStart(5,'0')}.jpg`,type:'jpeg'})}return b.close()}
+const ps=await Promise.all([mk(),mk(),mk(),mk()]),N=Math.round(await ps[0].evaluate(()=>DUR)*FPS),dir=fs.mkdtempSync(process.env.OUT+'/f');
+await Promise.all(ps.map(async(p,j)=>{for(let i=j;i<N;i+=4){await p.evaluate(t=>seek(t),i/FPS);await p.screenshot({path:`${dir}/${String(i).padStart(4,0)}.jpg`,type:'jpeg',quality:94})}}));await b.close();
+execFileSync('ffmpeg',['-y','-loglevel','error','-framerate',FPS,'-i',dir+'/%04d.jpg','-i',`${process.env.OUT}/${n}.wav`,'-c:v','libx264','-crf','19','-preset','slow','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',o]);fs.rmSync(dir,{recursive:true});console.log(o,N)})()

@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+body{background:#fff6f7;color:#2a1418}
+#hd{left:0;top:0;width:1080px;height:290px;background:#fff;border-bottom:3px solid #fbdde2;padding:150px 60px 0;display:flex;gap:28px;align-items:center;font-size:52px;padding-bottom:20px}
+.av{width:100px;height:100px;border-radius:50%;background:#ffe3e7;display:grid;place-items:center;font-size:54px}
+.b{border-radius:48px;padding:34px 48px;font-size:66px;line-height:1.2;max-width:960px}
+.i{left:50px;background:#fff;border:3px solid #fbdde2;border-bottom-left-radius:10px;transform-origin:0 100%}.o{right:50px;background:#ff5757;color:#fff;border-bottom-right-radius:10px;transform-origin:100% 100%}
+.wv{display:flex;align-items:center;gap:8px}.wv i{width:9px;border-radius:9px;background:#fff}
+#rec{left:0;width:1080px;height:1920px;top:0;background:#ff5757;color:#fff}
+#cir{border-radius:50%;background:#5a0f26}
+</style><body>
+<div id=hd class=a><div class=av id=av></div>Quelli di ieri sera</div>
+<div class="a b i" id=m1 style="top:335px">Allora, ieri sera?<br>Raccontami tutto</div>
+<div class="a b o" id=m2 style="top:590px">Troppa roba,<br>ti faccio un vocale</div>
+<div class="a b o" id=m3 style="top:845px;display:flex;gap:30px;align-items:center"><svg width=54 height=62 viewBox="0 0 54 62"><path d="M4 4l46 27L4 58z" fill="#fff" stroke="#fff" stroke-width=6 stroke-linejoin=round /></svg><div class=wv id=w3></div><span>47:12</span></div>
+<div class="a b i" id=m4 style="top:1025px">47 minuti?!</div>
+<div class="a b i" id=m5 style="top:1200px">Questo non è un vocale</div>
+<div class="a b i" id=m6 style="top:1375px;font-size:100px;white-space:nowrap;max-width:none;color:#ff5757"><span class=sh>È un podcast</span> <span id=k></span></div>
+<div id=rec class=a><div class="a c" style="top:470px;font-size:56px"><span id=dot style="display:inline-block;width:36px;height:36px;border-radius:50%;background:#fff;margin-right:22px"></span>Sto registrando…</div>
+<div class="a c" id=tm style="top:600px;font-size:350px;font-variant-numeric:tabular-nums;letter-spacing:-.02em"></div><div class="a wv" id=wr style="top:1080px;height:360px;left:0;width:1080px;justify-content:flex-end;gap:14px;padding-right:60px"></div></div>
+<div id=cir class=a></div>
+<div id=fin class=a style="inset:0;color:#fff"><svg class=a style="left:0;top:0" width=1080 height=1100 viewBox="0 0 1080 1100"><g id=lg></g></svg>
+<div class="a c" id=talk style="top:1015px;font-size:150px;letter-spacing:.24em;text-indent:.24em">TALK</div><div class="a wv" id=wf style="top:1210px;height:130px;left:0;width:1080px;justify-content:center;gap:12px"></div>
+<div class="a c" id=end style="top:1370px;font-size:74px">Il nuovo podcast</div><div class="a c" id=at style="top:1510px;font-size:54px;color:#ff5757"><span style="background:#fff;border-radius:99px;padding:18px 46px">@bailabonitaa</span></div></div>
+<script src=logo.js></script><script src=lib.js></script><script>
+const B=60/96,T0=10;window.DUR=T0+8*B;$('#av').innerHTML=lips();$('#k').innerHTML=lips('#ff5757');
+$('#lg').innerHTML=`<path fill="#ff8d9e" transform="translate(8,23)" d="${LOGO.up} ${LOGO.low}"/>`+LOGO.letters;
+const nz=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)},amp=i=>.18+.82*Math.abs(Math.sin(i*.37)*nz(i));
+$('#w3').innerHTML=Array.from({length:26},(_,i)=>`<i style="height:${16+70*amp(i+5)}px"></i>`).join('');
+$('#wr').innerHTML='<i style="width:16px;flex:none"></i>'.repeat(34);$('#wf').innerHTML='<i style="width:14px"></i>'.repeat(27);
+window.seek=t=>{
+ [['#m1',-1],['#m2',.9],['#m3',5.05],['#m4',6],['#m5',7],['#m6',8.2]].forEach(([s,a])=>{const k=back(seg(t,a,a+.28));S(s,{opacity:seg(t,a,a+.08),transform:`scale(${.5+.5*k})`})});
+ const u=io(seg(t,1.95,2.3)),d=io(seg(t,4.75,5.1));S('#rec',{display:t<1.95||t>5.1?'none':'block',clipPath:`inset(${lerp(1920,0,u)*(d?0:1)+845*d}px ${50*d}px ${(1920-998)*d}px ${lerp(0,330,d)}px round ${60*d}px)`});
+ const s=Math.floor(2832*Math.pow(seg(t,2.3,4.5),3.2));$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ [...$('#rec').children].forEach(e=>e.style.opacity=1-seg(t,4.75,4.9));S('#tm',{transform:`scale(${1+.08*Math.exp(-Math.max(0,t-4.5)*8)*(t>=4.5)})`});S('#dot',{opacity:Math.sin(t*9)>-.2?1:.25});
+ const off=Math.floor((t-2)*(12+22*seg(t,2.3,4.5)));[...$('#wr').children].forEach((e,i)=>{const n=i-34+off;e.style.height=(n<0?14:20+330*amp(n)*(t>4.5?1:.5+.5*seg(t,2.3,4)))+'px'});
+ const c=io(seg(t,T0-.45,T0)),R=c*2300;S('#cir',{left:400-R/1+'px',top:1480-R+'px',width:2*R+'px',height:2*R+'px'});
+ S('#fin',{opacity:t>=T0-.05?1:0});const b=(t-T0)/B,p=Math.exp(-(((b%1)+1)%1)*5);
+ const k=back(seg(b,0,.6)),q=5.2*(1+.03*p)*(k||.01);$('#lg').setAttribute('transform',`translate(540,640) scale(${q}) translate(-110,-112.5)`);
+ [['#talk',1],['#end',2],['#at',3]].forEach(([s,a])=>{const k=back(seg(b,a,a+.5));S(s,{opacity:seg(b,a,a+.15),transform:`scale(${.6+.4*k})`})});
+ [...$('#wf').children].forEach((e,i)=>e.style.height=14+seg(b,1.5,2)*110*amp(i+Math.floor(t*10))*(.45+.55*p)+'px');
+};</script>

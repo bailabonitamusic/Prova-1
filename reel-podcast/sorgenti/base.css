@@ -1,0 +1,3 @@
+@font-face{font-family:Shrik;src:url(shrikhand.ttf)}@font-face{font-family:Quick;src:url(quicksand.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Quick;font-weight:700}
+.a{position:absolute}.c{left:0;width:1080px;text-align:center}.sh{font-family:Shrik;font-weight:400}

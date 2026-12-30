@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+.w{white-space:nowrap;left:540px}#m{overflow:visible}
+</style><body><div id=w class=a style="inset:0"></div>
+<svg id=m class=a style="left:0;top:0" width=1080 height=1920 viewBox="0 0 1080 1920"><g id=mg><g transform="translate(-102,-89.5)">
+<g id=in><ellipse id=hole cx=102 cy=89.5 fill="#8c1236"/><ellipse id=ton cx=102 cy=89.5 fill="#ff5757"/></g><path id=lo /><path id=up /></g></g><g id=lt></g></svg>
+<div class="a c" id=talk style="top:1130px;font-size:150px;letter-spacing:.24em;text-indent:.24em;color:#fff">TALK</div>
+<div class="a c" id=end style="top:1345px;font-size:74px;color:#fff">Il nuovo podcast</div>
+<div class="a c" id=at style="top:1490px;font-size:54px;color:#ff5757"><span style="background:#fff;border-radius:99px;padding:18px 46px">@bailabonitaa</span></div>
+<script src=logo.js></script><script src=lib.js></script><script src=sillabe.js></script><script>
+const B=60/96;window.DUR=24*B;
+$('#up').setAttribute('d',LOGO.up);$('#lo').setAttribute('d',LOGO.low);$('#lt').innerHTML=LOGO.letters;
+// [testo, inizio, fine (beat), sfondo, colore, y]
+const W=[['Ti abbiamo',0,1,'#ff5757','#ffe3e7',960],['fatto',1,2,'#ffe3e7','#ff5757',960],['ballare.',2,4,'#ff5757','#ffe3e7',960],
+['Adesso',6,8,'#ffe3e7','#ff5757',530],['parliamo.',8,10,'#ffe3e7','#ff5757',530],['Storie.',10,12,'#ff8fa3','#fff',530],['Risate.',12,14,'#ff5757','#ffe3e7',530],['Musica.',14,16,'#ffe3e7','#ff5757',530]];
+W.forEach(w=>{const e=document.createElement('div');e.className='a w sh';e.textContent=w[0];e.style.color=w[4];$('#w').append(e);w.e=e});
+document.fonts.load('100px Shrik').then(()=>W.forEach(w=>fit(w.e,900,320)));
+window.seek=t=>{const b=t/B;
+ const cur=W.filter(w=>b>=w[1]).pop();document.body.style.background=b>=16?'#5a0f26':b>=4&&b<6?'#ffe3e7':cur[3];
+ W.forEach((w,i)=>{const on=b>=w[1]&&b<w[2],k=(t-w[1]*B);if(!on){w.e.style.opacity=0;return}
+  const m=i>2,s=i==0&&k<.02?1:back(cl(k/.24)),wob=!m?Math.sin((b%1)*Math.PI*2)*2.5*(b>2.2||0):0;
+  S(w.e,{opacity:1,top:'0',transform:`translate(-50%,-50%) translate(0,${m?lerp(1180,w[5],out(cl(k/.24))):w[5]}px) rotate(${-7+wob}deg) scale(${m?Math.max(.05,s):lerp(1.12,1,out(cl(k/.18)))*(1+.05*Math.exp(-(b%1)*5))})`})});
+ // bocca
+ let o=0;SILL.forEach(([s,d,a])=>{if(t>=s-.04&&t<s+d)o=Math.max(o,a*Math.sin(Math.PI*cl((t-s+.04)/(d+.04))))});
+ const mo=io(seg(b,16,17)),st=seg(b,4,4.3),rot=lerp(26,0,mo),sc=lerp(5.6,5.2,mo)*lerp(1.9,1,out(st))*(1+.03*Math.exp(-(b%1)*5)*(b>=16));
+ const cy=lerp(b<6?960:lerp(960,1180,1),700,mo)-(b>=6?0:0),y=b>=5.5&&b<6.2?lerp(960,1180,io(seg(b,5.5,6.1))):b<5.5?960:cy;
+ S('#m',{opacity:b>=4?1:0});$('#mg').setAttribute('transform',`translate(540,${y}) rotate(${rot}) scale(${sc})`);
+ const d=o*27;$('#up').setAttribute('transform',`translate(${-.433*d},${-.9*d})`);$('#lo').setAttribute('transform',`translate(${.433*d},${.9*d})`);
+ const dark=b>=16||(cur[3]!='#ffe3e7'&&b>=6),col=b>=16?'#ff8d9e':cur[3]=='#ff8fa3'?'#ff5757':cur[3]=='#ff5757'&&b>=6?'#ffb3bf':'#ff8d9e';$('#up').setAttribute('fill',b>=16?'#ff8d9e':col);$('#lo').setAttribute('fill',b>=16?'#ff8d9e':col);
+ const h=$('#hole');h.setAttribute('rx',74);h.setAttribute('ry',9+d*1.2);h.setAttribute('transform','rotate(-26 102 89.5)');
+ const q=$('#ton');q.setAttribute('rx',30);q.setAttribute('ry',Math.max(0,d*.5));q.setAttribute('transform',`rotate(-26 102 89.5) translate(0,${d*.62})`);
+ S('#in',{opacity:o>.02?1:0});
+ // logo: stessa posizione delle labbra (centro labbra = 110,112.5 nel logo)
+ const lk=back(seg(b,16.8,17.4)),ls=5.2*(1+.03*Math.exp(-(b%1)*5));S('#lt',{opacity:seg(b,16.8,16.95)});$('#lt').setAttribute('transform',`translate(540,700) scale(${ls*(lk||.01)}) translate(-110,-112.5)`);
+ [['#talk',18],['#end',19],['#at',20]].forEach(([s,a])=>{const k=back(seg(b,a,a+.5));S(s,{opacity:seg(b,a,a+.15),transform:`scale(${.6+.4*k})`})});
+};</script>
